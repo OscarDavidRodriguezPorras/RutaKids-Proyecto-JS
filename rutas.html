@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Productos</title>
+  <link rel="stylesheet" href="ruta.css" />
+</head>
+<body>
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="bus-icon">🚌</div>
+      <span>Ruta<em>Kids</em></span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="/index.html" class="nav-btn btn-rutas" >
+          <span class="nav-icon">🗺️</span> Inicio
+        </a>
+      </li>
+      <li>
+        <a href="#conductores" class="nav-btn btn-conductores">
+          <span class="nav-icon">🧑‍✈️</span> Conductores
+        </a>
+      </li>
+      <li>
+        <a href="/index.html#estudiantes" class="nav-btn btn-estudiantes">
+          <span class="nav-icon">🎒</span> Estudiantes
+        </a>
+      </li>
+    </ul>
+
+  </nav>
+  <header>
+    <h1>Rutas</h1>
+    <p>Selecciona una ruta</p>
+  </header>
+ 
+  <main class="grid" id="grid">
+    <button id="btn-agregar" class="card card-nueva">
+      <span class="plus-icon">+</span>
+      <span>Añadir Ruta</span>
+    </button>
+  </main>
+ 
+  <p id="eventLog">Eventos: esperando interacción...</p>
+ 
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h2>Nuevo Ruta</h2>
+      <div id="form-producto">
+        <input type="text" id="prod-nombre" placeholder="Nombre de la ruta" >
+        <select id="prod-conductor" title="Selecciona un conductor para la ruta">
+          <option value="" disabled selected>Conductor</option>
+          <option>Conductor 1</option>
+        </select>
+        <input type="time" id="prod-precio"  title="Establece la hora de salida de la ruta" />
+        <select id="prod-estudiante" title="Asigna un estudiante a esta ruta">
+          <option value="" disabled selected>Estudiante</option>
+          <option>Estudiante1</option>
+        </select>
+        <div class="form-buttons">
+          <button id="btn-guardar" class="btn">Guardar</button>
+          <button id="btn-cancelar" class="btn btn-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <script src="ruta.js"></script>
+</body>
+</html>
