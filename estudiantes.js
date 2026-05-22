@@ -44,7 +44,7 @@ form.addEventListener("submit", (e)=>{
 
     if (telefono.value.length !== 10) {
         alert("El número de teléfono debe tener exactamente 10 dígitos.");
-        return; // Detiene la ejecución si no cumple la condición
+        return;
     }
 
     const data={

@@ -24,13 +24,12 @@ try {
 
 async function fetchDrivers() {
     const grid = document.getElementById('drivers-grid');
-    if (!grid) return; // Evita errores si no estamos en index.html
+    if (!grid) return;
 
     try {
         const response = await fetch('https://jsonplaceholder.typicode.com/users');
         const users = await response.json();
         
-        // Aquí puedes cambiar manualmente la imagen para cada conductor usando su ID (1 al 6)
         const imagenesPersonalizadas = {
             1: 'https://i.pinimg.com/736x/f8/e5/9d/f8e59d50cdf8adbac54190371ce20b1c.jpg', 
             2: 'https://i.pinimg.com/736x/d1/ff/7e/d1ff7ef1b62c3ee62dfbbf545da9d0a3.jpg',
@@ -40,11 +39,9 @@ async function fetchDrivers() {
             6: 'https://i.pinimg.com/736x/d3/a0/a6/d3a0a632045a7fedd4602961ccb3ee4d.jpg'
         };
 
-        // Obtenemos las rutas para verificar quién está trabajando
         const rutas = JSON.parse(localStorage.getItem("productos")) || [];
         const conductoresOcupados = rutas.map(r => r.descripcion);
 
-        // Renderizamos los primeros 6 usuarios como conductores
         grid.innerHTML = users.slice(0, 6).map(user => {
             const estaEnRuta = conductoresOcupados.includes(user.name);
             return `

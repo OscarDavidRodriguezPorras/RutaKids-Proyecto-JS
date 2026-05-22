@@ -91,7 +91,7 @@ nav {
 }
 
 .nav-logo .bus-icon img {
-  height: 45px; /* Ajusta la altura para que encaje bien en los 74px del nav */
+  height: 45px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -175,7 +175,7 @@ nav {
   border-radius: 50%;
   filter: blur(70px);
   opacity: 0.35;
-  pointer-events: none; /* Asegura que no interfiera con eventos de ratón */
+  pointer-events: none;
 }
 
 .hero-blob-1 {
