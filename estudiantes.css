@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --yellow:        #FFD336;
+  --yellow-dark:   #F5B800;
+  --blue:          #1A73E8;
+  --blue-dark:     #0D47A1;
+  --blue-light:    #E8F1FD;
+  --green:         #2ECC71;
+  --green-dark:    #25A85C;
+  --orange:        #FF6B35;
+  --white:         #FFFFFF;
+  --text-dark:     #1A1A2E;
+  --text-mid:      #4A4A6A;
+  --text-light:    #9090B0;
+  --card-shadow:   0 8px 32px rgba(26, 115, 232, 0.12);
+  --radius:        20px;
+}
+
+#estudiantes {
+  font-family: 'Nunito', sans-serif;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#estudiantes h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2.8rem;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#buscar {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto 25px;
+  padding: 14px 24px;
+  border: 2px solid #edf2f7;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+#buscar:focus {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  box-shadow: 0 4px 20px rgba(26, 115, 232, 0.1);
+}
+
+#btnNuevo {
+  display: block;
+  margin: 0 auto 40px;
+  background-color: var(--blue);
+  color: var(--white);
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: none;
+  box-shadow: 0 4px 0 var(--blue-dark);
+  transition: all 0.2s;
+}
+
+#btnNuevo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--blue-dark);
+  background-color: var(--blue-dark);
+}
+
+#eventLog {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 25px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 60px;
+}
+
+th, td {
+  padding: 18px 20px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+th {
+  background-color: #fafbfc;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+td {
+  color: var(--text-mid);
+  font-size: 1rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background-color: var(--blue-light);
+}
+
+.editar, .eliminar {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 0 4px;
+}
+
+.editar {
+  background-color: var(--green-light);
+  color: var(--green-dark);
+}
+
+.editar:hover {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+.eliminar {
+  background-color: #FFF0F0;
+  color: #E53E3E;
+}
+
+.eliminar:hover {
+  background-color: #E53E3E;
+  color: var(--white);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 46, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-content h2 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2rem;
+  color: var(--blue);
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+#form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#form input {
+  padding: 14px 18px;
+  border: 2px solid #edf2f7;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+#form input:focus {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+#form button[type="submit"] {
+  background-color: var(--blue);
+  color: var(--white);
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 14px;
+  border-radius: 50px;
+  border: none;
+  box-shadow: 0 4px 0 var(--blue-dark);
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--blue-dark);
+}
+
+#cerrar {
+  background-color: #edf2f7;
+  color: var(--text-mid);
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  border: none;
+  padding: 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#cerrar:hover {
+  background-color: #e2e8f0;
+  color: var(--text-dark);
+}
+
+@keyframes fadeIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

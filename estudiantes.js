@@ -1,0 +1,139 @@
+let usuarios = JSON.parse(localStorage.getItem("estudiantes")) || [];
+let editId=null;
+
+const tbody = document.getElementById("tbody");
+const modal = document.getElementById("modal");   
+const form=document.getElementById("form");
+const btnCerrar = document.getElementById("cerrar");
+const btnNuevo = document.getElementById("btnNuevo");
+const nombre = document.getElementById("nombre");
+const email = document.getElementById("email");
+const grado = document.getElementById("grado");
+const telefono = document.getElementById("telefono");
+const buscar = document.getElementById("buscar");
+const eventoLog = document.getElementById("eventLog");
+
+function logEvento(text){
+    eventoLog.textContent=text;
+
+    const event = new CustomEvent("app:event-log", {
+        detail: {message: text},
+        bubbles: true
+    });
+    document.dispatchEvent(event);
+}
+
+function guardarEnStorage() {
+    localStorage.setItem("estudiantes", JSON.stringify(usuarios));
+}
+
+btnNuevo.addEventListener("click", function(){
+    editId=null;
+    form.reset();
+    modal.classList.add("show");
+    logEvento("Modal Abierto")
+}); 
+
+btnCerrar.addEventListener("click", function(){
+    modal.classList.remove("show");
+    logEvento("Modal cerrado desde el boton cerrar")
+});
+
+form.addEventListener("submit", (e)=>{
+    e.preventDefault();
+
+    if (telefono.value.length !== 10) {
+        alert("El número de teléfono debe tener exactamente 10 dígitos.");
+        return; // Detiene la ejecución si no cumple la condición
+    }
+
+    const data={
+        id: editId || Date.now(),
+        nombre: nombre.value,
+        email: email.value,
+        grado: grado.value,
+        telefono: telefono.value
+    }
+
+    if(editId){
+            usuarios = usuarios.map(u =>                 
+                u.id === editId ? data : u
+            );
+    }else{
+        usuarios.push(data);
+        logEvento("Usuario creado");
+    }
+    guardarEnStorage();
+    modal.classList.remove("show");
+    console.log ("usuarios", usuarios);
+    render(usuarios);
+});
+
+function render(data_usuarios){
+    tbody.innerHTML = "";
+    data_usuarios.forEach(element => {
+        tbody.innerHTML += `
+        <tr>
+            <td>${element.nombre}</td>
+            <td>${element.email} años</td>
+            <td>${element.grado}</td>
+            <td>${element.telefono}</td>
+            <td>
+                <button class="editar" data-id="${element.id}">Editar</button>
+                <button class="eliminar" data-id="${element.id}">Eliminar</button>
+            </td>
+        </tr>
+        `
+    });
+    logEvento("Tabla renderizado");
+}
+
+buscar.addEventListener("input", (e)=>{
+    const texto = e.target.value.toLowerCase();
+    const filtrados = usuarios.filter(u=>
+        u.nombre.toLowerCase().includes(texto) || 
+        u.email.toLowerCase().includes(texto) ||
+        u.grado.toLowerCase().includes(texto) ||
+        u.telefono.toLowerCase().includes(texto)
+    );
+    render(filtrados);
+    logEvento("filtrado aplicado")
+});
+
+tbody.addEventListener("click", (e)=>{
+    const id=Number(e.target.dataset.id);
+    if(e.target.classList.contains("eliminar")){
+
+    const eliminar = confirm ("¿estas seguro de eliminar dicho usuario?");
+    if(eliminar){
+
+        usuarios = usuarios.filter(u=>u.id !== id); 
+        guardarEnStorage();
+        render(usuarios);
+        logEvento("Usuario eliminado")
+    }else {
+        alert("operacio cancelada")
+        }
+    }
+    if (e.target.classList.contains("editar")){
+        const user= usuarios.find(u => u.id === id);
+        nombre.value = user.nombre;
+        email.value=user.email;
+        grado.value=user.grado;
+        telefono.value=user.telefono;
+
+        editId=id 
+        modal.classList.add("show");
+        render(usuarios);
+        logEvento("usuario en edicion")
+    }
+});
+
+document.addEventListener("keydown", (e)=>{
+    if(e.key === "Escape"){
+        modal.classList.remove("show");
+        logEvento("Modal cerrado desde Esc")
+    }
+}); 
+
+render(usuarios);

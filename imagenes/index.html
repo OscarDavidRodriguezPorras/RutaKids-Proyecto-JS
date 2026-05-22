@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RutaKids — Gestión de Rutas Escolares</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="bus-icon">
+        <img src="" alt="">
+      </div>
+      <span>Ruta<em>Kids</em></span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="/rutas.html" class="nav-btn btn-rutas" >
+          <span class="nav-icon">🗺️</span> Rutas
+        </a>
+      </li>
+      <li>
+        <a href="#conductores" class="nav-btn btn-conductores">
+          <span class="nav-icon">🧑‍✈️</span> Conductores
+        </a>
+      </li>
+      <li>
+        <a href="#estudiantes" class="nav-btn btn-estudiantes">
+          <span class="nav-icon">🎒</span> Estudiantes
+        </a>
+      </li>
+    </ul>
+
+  </nav>
+
+  <header class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge"> Sistema integral de transporte escolar</div>
+      <h1>Lleva a cada niño<br/><span class="highlight">seguro a casa</span> </h1>
+      <p class="hero-desc">Gestiona rutas, conductores y estudiantes desde un solo lugar. Tranquilidad para las familias, orden para tu institución.</p>
+      <div class="hero-actions">
+        <a href="/rutas.html" class="btn-primary">Rutas</a>
+      </div>
+    </div>
+
+    >
+  </header>
+
+
+  <section class="section section-alt" id="conductores">
+    <div class="section-header">
+      <div class="section-tag tag-orange">🧑‍✈️ Conductores</div>
+      <h2>Nuestros <span>Conductores</span></h2>
+      <p>Personal verificado y comprometido con la seguridad de los estudiantes.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="driver-card">
+        <div class="driver-avatar">👨</div>
+        <h3>Carlos Mendoza</h3>
+        <p class="driver-route">Ruta Norte</p>
+        <div class="card-meta"><span class="badge green">● Disponible</span></div>
+        <div class="driver-stats">
+          <div><strong>4.9</strong><small>Calificación</small></div>
+          <div><strong>3 años</strong><small>Experiencia</small></div>
+        </div>
+      </div>
+      <div class="driver-card">
+        <div class="driver-avatar">👩</div>
+        <h3>Laura Rodríguez</h3>
+        <p class="driver-route">Ruta Sur</p>
+        <div class="card-meta"><span class="badge green">● Disponible</span></div>
+        <div class="driver-stats">
+          <div><strong>5.0</strong><small>Calificación</small></div>
+          <div><strong>5 años</strong><small>Experiencia</small></div>
+        </div>
+      </div>
+      <div class="driver-card">
+        <div class="driver-avatar">👨‍🦱</div>
+        <h3>Andrés Gómez</h3>
+        <p class="driver-route">Ruta Centro</p>
+        <div class="card-meta"><span class="badge yellow">● En ruta</span></div>
+        <div class="driver-stats">
+          <div><strong>4.7</strong><small>Calificación</small></div>
+          <div><strong>2 años</strong><small>Experiencia</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="estudiantes">
+  <link rel="stylesheet" href="estudiantes.css">
+    <h1>Estudiantes</h1>
+
+    <input type="text" id="buscar" placeholder="Buscar estudiante...">
+
+    <button id="btnNuevo">
+        + Nuevo Estudiante
+    </button>
+
+    <p id="eventLog">Eventos: esperando interacción...</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbody"></tbody>
+    </table>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+
+            <h2>Usuario</h2>
+
+            <form id="form">
+                <input type="text" id="nombre" placeholder="Nombre" required>
+                <input type="number" id="email" placeholder="Edad" required>
+
+                <button type="submit">Guardar</button>
+                <button type="button" id="cerrar">Cancelar</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="estudiantes.js"></script>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#" class="nav-logo" style="margin-bottom:8px;">
+        <div class="bus-icon">🚌</div>
+        <span style="font-family:'Baloo 2',cursive;font-weight:800;font-size:1.3rem;">Ruta<em style="color:var(--blue);font-style:normal;">Kids</em></span>
+      </a>
+      <p>© 2025 RutaKids. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

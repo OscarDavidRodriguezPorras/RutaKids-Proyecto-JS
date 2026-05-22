@@ -11,7 +11,9 @@
 
   <nav>
     <a href="#" class="nav-logo">
-      <div class="bus-icon">🚌</div>
+      <div class="bus-icon">
+        <img src="/imagenes/logo proyecto.png" alt="">
+      </div>
       <span>Ruta<em>Kids</em></span>
     </a>
 
@@ -33,6 +35,8 @@
       </li>
     </ul>
 
+    <div id="weather-container" class="weather-widget"></div>
+
   </nav>
 
   <header class="hero">
@@ -41,34 +45,37 @@
     <div class="hero-blob hero-blob-3"></div>
 
     <div class="hero-content">
-      <div class="hero-badge">✨ Sistema integral de transporte escolar</div>
-      <h1>Lleva a cada niño<br/><span class="highlight">seguro a casa</span> 🏠</h1>
+      <div class="hero-badge"> Sistema integral de transporte escolar</div>
+      <h1>Lleva a cada niño<br/><span class="highlight">seguro a casa</span> </h1>
       <p class="hero-desc">Gestiona rutas, conductores y estudiantes desde un solo lugar. Tranquilidad para las familias, orden para tu institución.</p>
       <div class="hero-actions">
         <a href="/rutas.html" class="btn-primary">Rutas</a>
       </div>
     </div>
 
-    >
+    <div class="hero-visual">
+      <div class="banner-carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item">
+            <img src="https://elperiodicodechia.com/wp-content/uploads/2018/02/feb-02-rutas.jpg" alt="Bus escolar 1">
+          </div>
+          <div class="carousel-item">
+            <img src="https://tulua.gov.co/info/tulua_se/media/pubInt/thumbs/thpubInt_700X400_6008.webp" alt="Bus escolar 2">
+          </div>
+          <div class="carousel-item">
+            <img src="https://www.bucaramanga.gov.co/wp-content/uploads/2023/09/servicio-transporte-escolar-vijagual.jpg" alt="Ruta escolar">
+          </div>
+          <div class="carousel-item">
+            <img src="https://www.infobae.com/resizer/v2/NF5AW4TT7FB63BH4V72RPUMZLY.png?auth=c52d66aa24f1883deb58106551b61901bb798fec0305c8a25f83aad7f04093b2&smart=true&width=1200&height=900&quality=85" alt="Niños en bus">
+          </div>
+          <div class="carousel-item">
+            <img src="https://www.cali.gov.co/info/caligovco_se/media/pubInt/thumbs/thpubInt_700X400_191098.webp" alt="Seguridad escolar">
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <!-- ═══ STATS BAR ═══ -->
-  <section class="stats-bar">
-    <div class="stat-item">
-      <div class="stat-number">+1,200</div>
-      <div class="stat-label">Estudiantes</div>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-      <div class="stat-number">48</div>
-      <div class="stat-label">Rutas activas</div>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-      <div class="stat-number">30</div>
-      <div class="stat-label">Conductores</div>
-    </div>
-  </section>
 
   <section class="section section-alt" id="conductores">
     <div class="section-header">
@@ -77,37 +84,8 @@
       <p>Personal verificado y comprometido con la seguridad de los estudiantes.</p>
     </div>
 
-    <div class="cards-grid">
-      <div class="driver-card">
-        <div class="driver-avatar">👨</div>
-        <h3>Carlos Mendoza</h3>
-        <p class="driver-route">Ruta Norte</p>
-        <div class="card-meta"><span class="badge green">● Disponible</span></div>
-        <div class="driver-stats">
-          <div><strong>4.9</strong><small>Calificación</small></div>
-          <div><strong>3 años</strong><small>Experiencia</small></div>
-        </div>
-      </div>
-      <div class="driver-card">
-        <div class="driver-avatar">👩</div>
-        <h3>Laura Rodríguez</h3>
-        <p class="driver-route">Ruta Sur</p>
-        <div class="card-meta"><span class="badge green">● Disponible</span></div>
-        <div class="driver-stats">
-          <div><strong>5.0</strong><small>Calificación</small></div>
-          <div><strong>5 años</strong><small>Experiencia</small></div>
-        </div>
-      </div>
-      <div class="driver-card">
-        <div class="driver-avatar">👨‍🦱</div>
-        <h3>Andrés Gómez</h3>
-        <p class="driver-route">Ruta Centro</p>
-        <div class="card-meta"><span class="badge yellow">● En ruta</span></div>
-        <div class="driver-stats">
-          <div><strong>4.7</strong><small>Calificación</small></div>
-          <div><strong>2 años</strong><small>Experiencia</small></div>
-        </div>
-      </div>
+    <div class="cards-grid" id="drivers-grid">
+      <!-- Se cargará dinámicamente desde la API JSONPlaceholder -->
     </div>
   </section>
 
@@ -127,7 +105,9 @@
         <thead>
             <tr>
                 <th>Nombre</th>
-                <th>Edad</th>
+                <th>Edad (Años)</th>
+                <th>Grado</th>
+                <th>Teléfono</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -138,11 +118,13 @@
     <div id="modal" class="modal">
         <div class="modal-content">
 
-            <h2>Usuario</h2>
+            <h2>Estudiante</h2>
 
             <form id="form">
                 <input type="text" id="nombre" placeholder="Nombre" required>
                 <input type="number" id="email" placeholder="Edad" required>
+                <input type="number" id="grado" placeholder="Grado" required>
+                <input type="number" id="telefono" placeholder="Telefono de emergencia" required>
 
                 <button type="submit">Guardar</button>
                 <button type="button" id="cerrar">Cancelar</button>
@@ -152,6 +134,7 @@
     </div>
 
     <script src="estudiantes.js"></script>
+    
   </section>
 
   <footer class="footer">
@@ -165,4 +148,5 @@
   </footer>
 
 </body>
+<script src="app.js"></script>
 </html>
