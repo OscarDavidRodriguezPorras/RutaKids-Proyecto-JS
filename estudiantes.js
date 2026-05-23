@@ -74,11 +74,11 @@ function render(data_usuarios){
     data_usuarios.forEach(element => {
         tbody.innerHTML += `
         <tr>
-            <td>${element.nombre}</td>
-            <td>${element.email} años</td>
-            <td>${element.grado}</td>
-            <td>${element.telefono}</td>
-            <td>
+            <td data-label="Nombre">${element.nombre}</td>
+            <td data-label="Edad">${element.email} años</td>
+            <td data-label="Grado">${element.grado}</td>
+            <td data-label="Teléfono">${element.telefono}</td>
+            <td data-label="Acciones">
                 <button class="editar" data-id="${element.id}">Editar</button>
                 <button class="eliminar" data-id="${element.id}">Eliminar</button>
             </td>

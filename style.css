@@ -751,47 +751,175 @@ footer .footer-links a:hover { color: var(--yellow); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 900px) {
-  nav { padding: 0 24px; }
+/* ========================================= */
+/* === RESPONSIVE DESIGN === */
+/* ========================================= */
 
-  .nav-links { gap: 4px; }
-  .nav-links a { padding: 8px 14px; font-size: 0.9rem; }
-
+/* --- Breakpoint 1: TABLETS / LAPTOPS PEQUEÑOS (Max-width: 1024px) --- */
+@media (max-width: 1024px) {
+  nav { padding: 0 20px; }
+  .nav-links a { padding: 8px 16px; font-size: 0.95rem; }
+  
   .hero {
     flex-direction: column;
-    padding: 50px 24px;
+    padding: 50px 20px; /* Ajuste de padding */
     text-align: center;
+    min-height: auto;
   }
 
-  .hero-content { max-width: 100%; }
-  .hero-desc    { max-width: 100%; }
+  .hero-content { max-width: 100%; margin-bottom: 40px; } /* Menos margen */
+  .hero-desc { margin: 0 auto 25px; max-width: 600px; font-size: 1.1rem; } /* Ajuste de fuente */
   .hero-actions { justify-content: center; }
 
-  .hero-visual {
-    margin-top: 40px;
-    width: 100%;
+  .hero-visual { width: 100%; }
+  .banner-carousel { max-width: 450px; height: 320px; margin: 0 auto; } /* Ajuste de tamaño */
+
+  .stats-bar { padding: 20px; gap: 15px; } /* Ajuste de gap */
+  .stat-number { font-size: 2rem; } /* Ajuste de fuente */
+  .stat-label { font-size: 0.8rem; } /* Ajuste de fuente */
+
+  .section { padding: 70px 20px; } /* Ajuste de padding */
+  .section-title { font-size: 2.5rem; } /* Ajuste de fuente */
+  .section-desc { font-size: 1rem; } /* Ajuste de fuente */
+
+  .cards-grid, .why-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Ajuste de minmax */
+    gap: 25px;
   }
 
-  .bus-illustration { width: 300px; height: 300px; }
-  .bus-bg-circle    { width: 280px; height: 280px; }
-  .bus-svg-wrap svg { width: 200px; }
+  .driver-card { padding: 25px; }
+  .driver-card h3 { font-size: 1.4rem; }
 
-  .stats-bar      { padding: 24px; }
-  .stat-divider   { display: none; }
+  .why-section { padding: 70px 20px; }
+  .why-card { padding: 25px 20px; }
+  .why-title { font-size: 1.1rem; }
+  .why-text { font-size: 0.9rem; }
 
-  .section { padding: 60px 24px; }
-
-  footer          { padding: 24px; flex-direction: column; text-align: center; }
-  footer .footer-links { justify-content: center; }
-  .footer-inner { align-items: center; }
+  footer { padding: 50px 20px; }
 }
 
-@media (max-width: 600px) {
-  .nav-links .nav-text { display: none; }
+/* --- Breakpoint 2: MÓVILES GRANDES / PHABLETS (Max-width: 768px) --- */
+@media (max-width: 768px) {
+  nav { height: 68px; } /* Altura de nav más pequeña */
+  .nav-logo span { font-size: 1.2rem; } /* Fuente del logo más pequeña */
+  .weather-widget { padding: 3px 10px; font-size: 0.85rem; } /* Widget del clima más compacto */
+  .weather-widget img { width: 28px; height: 28px; }
+
+  .hero-title { font-size: 2.5rem; margin-bottom: 15px; } /* Fuente del título más pequeña */
+  .hero-desc { font-size: 1rem; margin-bottom: 20px; } /* Fuente de la descripción más pequeña */
+  .hero-actions { gap: 10px; }
+  .btn-primary, .btn-secondary { padding: 12px 25px; font-size: 1rem; } /* Botones más pequeños */
+
+  .stats-bar { flex-direction: column; gap: 20px; padding: 25px 20px; } /* Apilado vertical */
+  .stat-divider { display: none; }
+  .stat-item { width: 100%; } /* Ocupa todo el ancho */
+  .stat-number { font-size: 2rem; }
+
+  .section { padding: 50px 15px; }
+  .section-title { font-size: 2.2rem; }
+  .section-desc { font-size: 0.95rem; }
+
+  .cards-grid, .why-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Ajuste de minmax */
+    gap: 20px;
+  }
+
+  .driver-card { padding: 20px; }
+  .driver-avatar { width: 70px; height: 70px; font-size: 2.5rem; margin-bottom: 15px; }
+  .driver-card h3 { font-size: 1.3rem; }
+  .driver-route { font-size: 0.9rem; }
+
+  .why-section { padding: 50px 15px; }
+  .why-card { padding: 20px; }
+  .why-emoji { font-size: 2rem; margin-bottom: 10px; }
+  .why-title { font-size: 1rem; }
+  .why-text { font-size: 0.85rem; }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 15px;
+    gap: 20px;
+  }
+  .footer-inner { align-items: center; }
+  .footer-links { justify-content: center; flex-wrap: wrap; gap: 15px; }
+}
+
+/* --- Breakpoint 3: MÓVILES PEQUEÑOS (Max-width: 480px) --- */
+@media (max-width: 480px) {
+  nav { padding: 0 10px; height: 60px; }
+  .nav-logo .bus-icon img { height: 40px; } /* Logo más pequeño */
+  .nav-logo span { display: none; } /* Ocultamos texto del logo */
+  
+  .weather-widget { display: none; } /* Ocultamos el widget del clima */
+  
+  .nav-links { gap: 4px; }
+  .nav-links a { padding: 8px 10px; font-size: 0; } /* Ocultamos texto de los enlaces */
+  .nav-links a .nav-text { display: none; } /* Aseguramos que el texto esté oculto */
+  .nav-links a .nav-icon { font-size: 1.4rem; margin: 0; } /* Iconos más grandes */
+
+  .hero { padding: 30px 15px; }
+  .hero-badge { font-size: 0.8rem; padding: 5px 12px; margin-bottom: 15px; }
+  .hero-title { font-size: 2rem; margin-bottom: 10px; }
+  .hero-desc { font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; }
+  .hero-actions { flex-direction: column; width: 100%; gap: 8px; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; padding: 10px; font-size: 0.95rem; }
+
+  .banner-carousel { height: 250px; } /* Carrusel más pequeño */
+
+  .stats-bar { padding: 20px 15px; }
+  .stat-number { font-size: 1.6rem; }
+  .stat-label { font-size: 0.75rem; }
+  
+  .section { padding: 40px 15px; }
+  .section-title { font-size: 1.8rem; }
+  .section-desc { font-size: 0.85rem; }
+
+  .cards-grid, .why-grid { grid-template-columns: 1fr; gap: 15px; } /* Una sola columna */
+
+  .driver-card { padding: 15px; }
+  .driver-avatar { width: 60px; height: 60px; font-size: 2rem; margin-bottom: 10px; }
+  .driver-card h3 { font-size: 1.2rem; }
+  .driver-route { font-size: 0.8rem; }
+
+  .why-section { padding: 40px 15px; }
+  .why-emoji { font-size: 1.8rem; }
+  .why-title { font-size: 0.95rem; }
+  .why-text { font-size: 0.8rem; }
+
+  footer { padding: 25px 15px; gap: 15px; }
+  footer .nav-logo .bus-icon { width: 30px; height: 30px; font-size: 16px; }
+  footer .nav-logo .logo-text { font-size: 1.1rem; }
+  .footer-links { gap: 10px; font-size: 0.8rem; }
+}
+
+/* --- DISPOSITIVO 3: MÓVILES PEQUEÑOS (Hasta 480px) --- */
+@media (max-width: 480px) {
+  nav { padding: 0 10px; height: 60px; }
+  .nav-logo span { display: none; }
+  .nav-links { gap: 4px; }
   .nav-links a { padding: 8px 12px; }
-  .hero-title  { font-size: 2rem; }
-  .cards-grid { grid-template-columns: 1fr; }
-  .why-grid     { grid-template-columns: 1fr; }
-  .students-table-wrap { padding: 10px; }
-  .students-table th, .students-table td { padding: 10px 15px; }
+  .nav-links .nav-text { display: none; }
+  .weather-widget { display: none; }
+
+  .hero { padding: 40px 15px; }
+  .hero-title { font-size: 2.2rem; margin-bottom: 15px; }
+  .hero-desc { font-size: 1rem; margin-bottom: 25px; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+  .stats-bar { flex-direction: column; gap: 20px; padding: 30px 15px; }
+  .stat-item { width: 100%; }
+  .stat-number { font-size: 1.8rem; }
+  
+  .section { padding: 40px 15px; }
+  .section-title { font-size: 1.8rem; }
+  .cards-grid, .why-grid { grid-template-columns: 1fr; gap: 20px; }
+  
+  footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 15px;
+  }
+  .footer-links { justify-content: center; flex-wrap: wrap; gap: 10px; }
 }

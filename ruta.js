@@ -239,11 +239,10 @@ function guardarEnStorage() {
 
 function crearCard(producto, index) {
   const routeCardElement = document.createElement('route-card');
-  routeCardElement.product = producto; // Use the setter to pass data
-  routeCardElement.setAttribute('index', index); // Pass index for event handling
-  routeCardElement.setAttribute('image-src', 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80'); // Default image
+  routeCardElement.product = producto;
+  routeCardElement.setAttribute('index', index);
+  routeCardElement.setAttribute('image-src', 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80');
 
-  // Listen for custom events dispatched from the shadow DOM
   routeCardElement.addEventListener('edit-route', (event) => {
     const cardIndex = event.detail.index;
     abrirModal(productos[cardIndex], cardIndex);

@@ -246,3 +246,54 @@ tbody tr:hover td {
   from { transform: scale(0.95); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+/* --- RESPONSIVE ESTUDIANTES --- */
+@media (max-width: 1024px) {
+  #estudiantes { padding: 0 20px; }
+  table { font-size: 0.9rem; }
+  th, td { padding: 12px 10px; }
+}
+
+/* --- Breakpoint 2: MÓVILES GRANDES / PHABLETS (Max-width: 768px) --- */
+@media (max-width: 768px) {
+  #estudiantes h1 { font-size: 2.2rem; margin-bottom: 25px; }
+  #buscar { max-width: 90%; margin-bottom: 20px; }
+  #btnNuevo { margin-bottom: 30px; }
+
+  thead { display: none; } /* Oculta el encabezado de la tabla */
+  tr {
+    display: block; /* Cada fila se convierte en un bloque */
+    margin-bottom: 20px;
+    border: 2px solid var(--blue-light);
+    border-radius: var(--radius);
+    padding: 10px;
+    background: var(--white);
+    box-shadow: var(--card-shadow);
+  }
+  td {
+    display: flex; /* Cada celda se convierte en un flex item */
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 12px 10px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  td:last-child { border-bottom: none; justify-content: center; flex-direction: column; gap: 10px; } /* Botones apilados */
+  td::before {
+    content: attr(data-label); /* Usa el atributo data-label como etiqueta */
+    font-weight: 700;
+    color: var(--text-dark);
+    font-family: 'Baloo 2', cursive;
+    float: left; /* Alinea la etiqueta a la izquierda */
+  }
+  .modal-content { width: 90%; padding: 30px; }
+}
+
+/* --- Breakpoint 3: MÓVILES PEQUEÑOS (Max-width: 480px) --- */
+@media (max-width: 480px) {
+  #estudiantes h1 { font-size: 1.8rem; margin-bottom: 20px; }
+  #buscar { width: 100%; font-size: 0.9rem; padding: 10px 15px; margin-bottom: 15px; }
+  #btnNuevo { width: 100%; font-size: 1rem; padding: 10px 20px; margin-bottom: 25px; }
+  .editar, .eliminar { padding: 6px 12px; font-size: 0.8rem; }
+  .modal-content { width: 95%; padding: 20px; }
+}

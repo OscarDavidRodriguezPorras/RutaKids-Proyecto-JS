@@ -362,3 +362,40 @@ nav {
 .btn-eliminar:hover {
   background-color: #FED7D7;
 }
+
+/* --- RESPONSIVE RUTAS --- */
+@media (max-width: 1024px) {
+  header h1 { font-size: 2.2rem; }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+}
+
+/* --- Breakpoint 2: MÓVILES GRANDES / PHABLETS (Max-width: 768px) --- */
+@media (max-width: 768px) {
+  header { padding: 40px 15px 20px; }
+  header h1 { font-size: 2.5rem; }
+  header p { font-size: 1rem; }
+  
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0 15px;
+  }
+  
+  .modal-content {
+    width: 90%;
+    padding: 25px;
+  }
+}
+
+/* --- Breakpoint 3: MÓVILES PEQUEÑOS (Max-width: 480px) --- */
+@media (max-width: 480px) {
+  header h1 { font-size: 2rem; }
+  header p { font-size: 0.9rem; }
+  .grid { grid-template-columns: 1fr; padding: 0 10px; }
+  .card-footer { flex-direction: column; gap: 8px; }
+  .card-footer .btn { width: 100%; }
+  .modal-content { width: 95%; padding: 20px; }
+}
