@@ -57,6 +57,7 @@ El proyecto es 100% frontend (HTML, CSS y JavaScript vanilla), no requiere insta
 2. Instala la extensión **Live Server**
 3. Haz clic derecho sobre `index.html` → **Open with Live Server**
 
+> El puerto por defecto configurado en `settings.json` es el **5501**.
 
 ### Opción 2 — Abrir directamente
 Abre `index.html` en tu navegador. Algunas funciones que hacen fetch a APIs externas pueden requerir un servidor local por políticas CORS.
@@ -79,16 +80,16 @@ Abre `index.html` en tu navegador. Algunas funciones que hacen fetch a APIs exte
 
 ## 📱 Diseño responsivo
 
+La interfaz se adapta a tres rangos de pantalla:
 
-- Los datos de conductores y estudiantes **no se sincronizan entre sí automáticamente** al eliminar; es recomendable revisar las asignaciones tras borrar un registro.
-- La API key de OpenWeatherMap incluida en el código es de uso educativo/demo.
-- Las imágenes de los conductores están enlazadas externamente (Pinterest); pueden cambiar si los enlaces originales se eliminan.La interfaz se adapta a tres rangos de pantalla:
+- **Desktop** (> 1024px)
+- **Tablet / Phablet** (≤ 768px) — la tabla de estudiantes se convierte en tarjetas apiladas
 - **Móvil** (≤ 480px) — elementos a pantalla completa y controles redimensionados
 
 ---
 
 ## 📝 Notas
 
-- **Desktop** (> 1024px)
-- **Tablet / Phablet** (≤ 768px) — la tabla de estudiantes se convierte en tarjetas apiladas
-
+- Los datos de conductores y estudiantes **no se sincronizan entre sí automáticamente** al eliminar; es recomendable revisar las asignaciones tras borrar un registro.
+- La API key de OpenWeatherMap incluida en el código es de uso educativo/demo.
+- Las imágenes de los conductores están enlazadas externamente (Pinterest); pueden cambiar si los enlaces originales se eliminan.
