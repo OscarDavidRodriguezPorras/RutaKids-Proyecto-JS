@@ -710,24 +710,26 @@ footer {
 }
 
 footer .nav-logo {
-  margin-bottom: 8px;
+  margin: 0 0 8px 0;
 }
 
 footer .nav-logo .bus-icon {
-  background: var(--yellow);
-  border-radius: 14px;
-  width: 36px;
-  height: 36px;
-  font-size: 18px;
-  box-shadow: 0 3px 0 var(--yellow-dark);
+  background: transparent;
+  box-shadow: none;
+  width: auto;
+  height: auto;
 }
 
-footer .nav-logo .logo-text {
-  font-size: 1.3rem;
+footer .nav-logo .bus-icon img {
+  height: 35px;
+}
+
+footer .nav-logo span {
   color: var(--white);
+  font-size: 1.3rem;
 }
 
-footer .nav-logo .logo-text em {
+footer .nav-logo span em {
   color: var(--yellow);
 }
 

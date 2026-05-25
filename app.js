@@ -34,7 +34,7 @@ async function fetchDrivers() {
             1: 'https://i.pinimg.com/1200x/01/ee/65/01ee65d1a103a5f0d0bca55fe7dc655b.jpg', 
             2: 'https://i.pinimg.com/736x/d1/ff/7e/d1ff7ef1b62c3ee62dfbbf545da9d0a3.jpg',
             3: 'https://i.pinimg.com/736x/ff/65/bf/ff65bf9d09f08ecbaafff502af4a7fe0.jpg',
-            4: 'https://i.pinimg.com/736x/90/b5/fa/90b5fa39104f998907963a5d8064a533.jpg',
+            4: 'https://i.pinimg.com/736x/3e/12/71/3e127124ffcfd5803a905fd7fddba57c.jpg',
             5: 'https://i.pinimg.com/736x/c1/e9/e1/c1e9e1134ee17023dddf8f4d513a1fae.jpg',
             6: 'https://i.pinimg.com/736x/d3/a0/a6/d3a0a632045a7fedd4602961ccb3ee4d.jpg'
         };
