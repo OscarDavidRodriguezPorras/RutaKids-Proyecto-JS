@@ -31,7 +31,7 @@ async function fetchDrivers() {
         const users = await response.json();
         
         const imagenesPersonalizadas = {
-            1: 'https://i.pinimg.com/736x/f8/e5/9d/f8e59d50cdf8adbac54190371ce20b1c.jpg', 
+            1: 'https://i.pinimg.com/1200x/01/ee/65/01ee65d1a103a5f0d0bca55fe7dc655b.jpg', 
             2: 'https://i.pinimg.com/736x/d1/ff/7e/d1ff7ef1b62c3ee62dfbbf545da9d0a3.jpg',
             3: 'https://i.pinimg.com/736x/ff/65/bf/ff65bf9d09f08ecbaafff502af4a7fe0.jpg',
             4: 'https://i.pinimg.com/736x/90/b5/fa/90b5fa39104f998907963a5d8064a533.jpg',
