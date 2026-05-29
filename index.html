@@ -135,6 +135,58 @@
     <script src="estudiantes.js"></script>
     
   </section>
+  <section>
+    <main id="estudiantes" class="section">
+        <h1>Panel de Estudiantes</h1>
+
+        <div class="filtros-container">
+            <input type="text" id="buscar" placeholder="Buscar por nombre, grado, ruta...">
+            <select id="filtroRuta">
+                <option value="Todas">Todas las rutas</option>
+                <option value="Ruta Norte">Ruta Norte</option>
+                <option value="Ruta Sur">Ruta Sur</option>
+                <option value="Ruta Centro">Ruta Centro</option>
+            </select>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Grado</th>
+                    <th>Teléfono</th>
+                    <th>Ruta</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+        </table>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Estudiante</h2>
+            <form id="form">
+                <input type="text" id="nombre" placeholder="Nombre del estudiante" required>
+                <!-- Se usa id="email" para coincidir con la lógica del JS proporcionado que maneja la edad -->
+                <input type="number" id="email" placeholder="Edad" required>
+                <input type="text" id="grado" placeholder="Grado" required>
+                <input type="tel" id="telefono" placeholder="Teléfono de emergencia" required>
+                <select id="ruta" required>
+                    <option value="" disabled selected>Asignar Ruta</option>
+                    <option value="Ruta Norte">Ruta Norte</option>
+                    <option value="Ruta Sur">Ruta Sur</option>
+                    <option value="Ruta Centro">Ruta Centro</option>
+                </select>
+                <button type="submit">Guardar Estudiante</button>
+                <button type="button" id="cerrar">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="estudiantes.js"></script>
+  </section>
 
   <footer class="footer">
     <div class="footer-inner">

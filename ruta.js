@@ -1,4 +1,4 @@
-let productos = JSON.parse(localStorage.getItem("productos")) || [];
+ let productos = JSON.parse(localStorage.getItem("productos")) || [];
 let editId = null;
  
 class RouteCard extends HTMLElement {

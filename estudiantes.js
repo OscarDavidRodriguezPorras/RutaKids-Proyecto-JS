@@ -1,4 +1,6 @@
-let usuarios = JSON.parse(localStorage.getItem("estudiantes")) || [];
+let usuarios = JSON.parse(localStorage.getItem("estudiantes")) || [];;
+
+
 let editId=null;
 
 const tbody = document.getElementById("tbody");
@@ -10,7 +12,9 @@ const nombre = document.getElementById("nombre");
 const email = document.getElementById("email");
 const grado = document.getElementById("grado");
 const telefono = document.getElementById("telefono");
+const ruta = document.getElementById("ruta"); // Nuevo: select en el formulario
 const buscar = document.getElementById("buscar");
+const filtroRuta = document.getElementById("filtroRuta"); // Nuevo: select de filtro principal
 const eventoLog = document.getElementById("eventLog");
 
 function logEvento(text){
@@ -69,6 +73,13 @@ form.addEventListener("submit", (e)=>{
     render(usuarios);
 });
 
+function obtenerClaseRuta(nombreRuta) {
+    if (nombreRuta === "Ruta Norte") return "ruta-norte";
+    if (nombreRuta === "Ruta Sur") return "ruta-sur";
+    if (nombreRuta === "Ruta Centro") return "ruta-centro";
+    return "";
+}
+
 function render(data_usuarios){
     tbody.innerHTML = "";
     data_usuarios.forEach(element => {
@@ -78,6 +89,9 @@ function render(data_usuarios){
             <td data-label="Edad">${element.email} años</td>
             <td data-label="Grado">${element.grado}</td>
             <td data-label="Teléfono">${element.telefono}</td>
+            <td data-label="Ruta">
+                <span class="badge-ruta ${obtenerClaseRuta(element.ruta)}">${element.ruta || "Sin asignar"}</span>
+            </td>
             <td data-label="Acciones">
                 <button class="editar" data-id="${element.id}">Editar</button>
                 <button class="eliminar" data-id="${element.id}">Eliminar</button>
@@ -88,16 +102,27 @@ function render(data_usuarios){
     logEvento("Tabla renderizado");
 }
 
-buscar.addEventListener("input", (e)=>{
-    const texto = e.target.value.toLowerCase();
-    const filtrados = usuarios.filter(u=>
-        u.nombre.toLowerCase().includes(texto) || 
-        u.email.toLowerCase().includes(texto) ||
-        u.grado.toLowerCase().includes(texto) ||
-        u.telefono.toLowerCase().includes(texto)
-    );
+function aplicarFiltros() {
+    const texto = buscar.value.toLowerCase();
+    const rutaSeleccionada = filtroRuta.value;
+
+    const filtrados = usuarios.filter(u => {
+        const coincideTexto = u.nombre.toLowerCase().includes(texto) ||
+                              u.ruta.toLowerCase().includes(texto) ||
+                              u.email.toLowerCase().includes(texto) ||
+                              u.grado.toLowerCase().includes(texto);
+        
+        const coincideRuta = rutaSeleccionada === "Todas" || u.ruta === rutaSeleccionada;
+        
+        return coincideTexto && coincideRuta;
+    });
     render(filtrados);
-    logEvento("filtrado aplicado")
+}
+
+buscar.addEventListener("input", aplicarFiltros);
+filtroRuta.addEventListener("change", () => {
+    aplicarFiltros();
+    logEvento("Filtro de ruta aplicado: " + filtroRuta.value);
 });
 
 tbody.addEventListener("click", (e)=>{
@@ -109,7 +134,6 @@ tbody.addEventListener("click", (e)=>{
 
         usuarios = usuarios.filter(u=>u.id !== id); 
         guardarEnStorage();
-        render(usuarios);
         logEvento("Usuario eliminado")
     }else {
         alert("operacio cancelada")
@@ -121,6 +145,7 @@ tbody.addEventListener("click", (e)=>{
         email.value=user.email;
         grado.value=user.grado;
         telefono.value=user.telefono;
+        ruta.value = user.ruta || ""; // Cargamos la ruta en el modal
 
         editId=id 
         modal.classList.add("show");

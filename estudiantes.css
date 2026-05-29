@@ -31,11 +31,15 @@
   margin-bottom: 30px;
 }
 
-#buscar {
-  display: block;
-  width: 100%;
-  max-width: 450px;
+.filtros-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  max-width: 700px;
   margin: 0 auto 25px;
+}
+
+#buscar, #filtroRuta {
   padding: 14px 24px;
   border: 2px solid #edf2f7;
   border-radius: 50px;
@@ -45,6 +49,9 @@
   transition: all 0.3s ease;
   box-shadow: 0 4px 12px rgba(0,0,0,0.03);
 }
+
+#buscar { flex: 2; }
+#filtroRuta { flex: 1; background: var(--white); cursor: pointer; }
 
 #buscar:focus {
   border-color: var(--blue);
@@ -152,6 +159,21 @@ tbody tr:hover td {
   color: var(--white);
 }
 
+/* --- DIFERENCIACIÓN VISUAL DE RUTAS --- */
+.badge-ruta {
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.ruta-norte { background-color: var(--blue); }
+.ruta-sur { background-color: var(--green); }
+.ruta-centro { background-color: var(--orange); }
+
 .modal {
   display: none;
   position: fixed;
@@ -191,7 +213,7 @@ tbody tr:hover td {
   gap: 16px;
 }
 
-#form input {
+#form input, #form select {
   padding: 14px 18px;
   border: 2px solid #edf2f7;
   border-radius: 12px;
@@ -201,7 +223,7 @@ tbody tr:hover td {
   transition: all 0.2s;
 }
 
-#form input:focus {
+#form input:focus, #form select:focus {
   border-color: var(--blue);
   background: var(--blue-light);
 }
@@ -292,7 +314,8 @@ tbody tr:hover td {
 /* --- Breakpoint 3: MÓVILES PEQUEÑOS (Max-width: 480px) --- */
 @media (max-width: 480px) {
   #estudiantes h1 { font-size: 1.8rem; margin-bottom: 20px; }
-  #buscar { width: 100%; font-size: 0.9rem; padding: 10px 15px; margin-bottom: 15px; }
+  .filtros-container { flex-direction: column; gap: 10px; }
+  #buscar, #filtroRuta { width: 100%; font-size: 0.9rem; padding: 10px 15px; }
   #btnNuevo { width: 100%; font-size: 1rem; padding: 10px 20px; margin-bottom: 25px; }
   .editar, .eliminar { padding: 6px 12px; font-size: 0.8rem; }
   .modal-content { width: 95%; padding: 20px; }
